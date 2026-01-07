@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hanzi Flash</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e88e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><strong>Hanzi Flash</strong></header>
+  <div class="container">
+    <div class="topbar">
+      <div class="mode-toggle">
+        <label><input type="radio" id="modeAll" name="mode" checked onchange="app.setMode('all')"> All</label>
+        <label><input type="radio" id="modeReview" name="mode" onchange="app.setMode('review')"> Review only</label>
+      </div>
+      <div class="theme-toggle">
+        Theme:
+        <select id="themeSelect" class="select" onchange="app.setTheme(this.value)">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="stats" id="stats">—</div>
+    </div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+
+    <div class="card" id="card">
+      <div id="hanzi" class="hanzi" onclick="app.reveal()">—</div>
+      <div id="pinyin" class="pinyin"></div>
+      <div id="english" class="english"></div>
+      <div class="hint">Tap the Hanzi to show Pinyin & English.</div>
+      <div class="actions">
+        <button class="btn-know" onclick="app.markKnow()">KNOW</button>
+        <button class="btn-review" onclick="app.markReview()">REVIEW</button>
+        <button class="btn-next" onclick="app.nextRandom()">Next random</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button onclick="app.restartSession()" style="background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;margin-right:8px;">Restart session</button>
+      <button onclick="app.resetReview()" style="background:#eee;color:#444;border:1px solid #ccc;">Clear Review folder</button>
+      <p style="margin-top:8px;">Works offline after first load. Add to Home Screen on iPhone to use like an app.</p>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('load', () => {
+      const savedMode = localStorage.getItem('hanziFlash_mode') || 'all';
+      app.setMode(savedMode);
+      const savedTheme = localStorage.getItem('hanziFlash_theme') || 'system';
+      app.setTheme(savedTheme);
+    });
+  </script>
+</body>
+</html>
